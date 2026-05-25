@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   1. EFEK GLOW BACKGROUND (Untuk Halaman Utama & Halaman Rooms)
+   ========================================================================== */
+.content-glow::after {
+    content: "";
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    bottom: -20%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(0, 223, 137, 0.06) 0%, rgba(5, 10, 18, 0) 70%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.content-glow::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: 20%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(0, 223, 137, 0.03) 0%, rgba(5, 10, 18, 0) 70%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   2. CUSTOM STYLING INPUT SLIDER HARGA (Untuk Halaman Rooms)
+   ========================================================================== */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #00df89;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 223, 137, 0.8);
+    transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: #00df89;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 223, 137, 0.8);
+    transition: transform 0.1s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.2);
+}
