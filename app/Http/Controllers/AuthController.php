@@ -3,37 +3,42 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth; // Wajib di-import untuk proses login
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // Menampilkan halaman form login
     public function index()
     {
-        return view('auth.login'); // Sesuaikan dengan nama file blade login Anda
+        return view('auth.login');
     }
 
-    // Memproses data dari form login
     public function login(Request $request)
     {
-        // 1. Validasi input form
+        // 1. Validasi input dari form HTML
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
+            'username' => 'required|string',
+            'password' => 'required|string',
         ]);
 
-        // 2. Coba cocokkan data dengan database (tabel users)
+        // 2. Proses Otentikasi langsung mencocokkan array ke tabel users
         if (Auth::attempt($credentials)) {
-            // Jika sukses cocok, amankan session
             $request->session()->regenerate();
-
-            // Alihkan halaman langsung ke dashboard admin
-            return redirect()->intended(route('admin.dashboard'));
+            
+            // Langsung lempar ke route dashboard admin
+            return redirect()->route('admin.dashboard');
         }
 
-        // 3. Jika gagal login (email/password salah), kembali ke form dengan pesan error
+        // 3. Jika gagal, kembalikan dengan pesan kesalahan
         return back()->withErrors([
-            'email' => 'Email atau password yang Anda masukkan salah.',
-        ])->onlyInput('email');
+            'loginError' => 'Gagal masuk! Cek kembali username dan password Anda.',
+        ])->onlyInput('username');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/login');
     }
 }

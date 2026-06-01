@@ -2,75 +2,61 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RoomController;
-use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminRoomController;
 use App\Http\Controllers\AdminBookingController;
 
-// Halaman Utama
+/*
+|--------------------------------------------------------------------------
+| 1. JALUR PELANGGAN / CUSTOMER (FRONTEND KIOSK)
+|--------------------------------------------------------------------------
+*/
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-// Halaman List Semua Kamar
 Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');
-
-// Halaman Detail Kamar (WAJIB ADA /{id} DI SINI)
 Route::get('/room-details/{id}', [RoomController::class, 'show'])->name('room.details');
-
-// Rute Katalog Utama Rooms (Halaman yang tadinya error)
-Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');
-
-// Rute Detail Kamar
-Route::get('/room-details/{id}', [RoomController::class, 'show'])->name('room.details');
-
-// Rute Checkout / Payment
 Route::get('/checkout/{room_id}', [RoomController::class, 'checkout'])->name('room.checkout');
-
-// 1. Rute untuk memproses tombol bayar (POST)
 Route::post('/checkout/{room_id}', [RoomController::class, 'processPayment'])->name('room.checkout.process');
-
-// 2. Rute untuk halaman Terimakasih / Sukses
 Route::get('/booking-success/{room_id}', [RoomController::class, 'success'])->name('booking.success');
 
-// Route untuk halaman login (hanya bisa diakses tamu/belum login)
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+
+/*
+|--------------------------------------------------------------------------
+| 2. JALUR GUEST / TAMU (BELUM LOGIN)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['guest'])->group(function () {
+    // Menampilkan halaman login
+    Route::get('/login', [AuthController::class, 'index'])->name('login');
+    // Memproses data form login (POST)
+    Route::post('/proses-login', [AuthController::class, 'login'])->name('login.process');
 });
 
-// Route untuk dashboard dan logout (hanya bisa diakses jika sudah login)
+
+/*
+|--------------------------------------------------------------------------
+| 3. JALUR ADMIN (WAJIB LOGIN / AUTH)
+|--------------------------------------------------------------------------
+*/
 Route::middleware(['auth'])->group(function () {
-// Biarkan berdiri sendiri tanpa middleware('auth') dulu
-Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
     
-    // Menampilkan halaman form login
-Route::get('/login', [AuthController::class, 'index'])->name('login');
+    // Halaman Utama Dashboard Admin
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
 
-// Memproses data login saat tombol "Masuk" dipencet (POST)
-Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+    // Manajemen Ruangan Admin
+    Route::get('/admin/rooms', [AdminRoomController::class, 'index'])->name('admin.rooms.index');
+    Route::post('/admin/rooms', [AdminRoomController::class, 'store'])->name('admin.rooms.store');
+    Route::put('/admin/rooms/{id}', [AdminRoomController::class, 'update'])->name('admin.rooms.update');
+    Route::delete('/admin/rooms/{id}', [AdminRoomController::class, 'destroy'])->name('admin.rooms.destroy');
+    Route::patch('/admin/rooms/{id}/toggle-status', [AdminRoomController::class, 'toggleStatus'])->name('admin.rooms.toggle_status');
 
-// Halaman Dashboard Admin tujuan setelah login sukses
-Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
-
-// Rute Daftar Booking (Riwayat Pesanan)
+    // Daftar Booking / Riwayat Pesanan Admin
     Route::get('/admin/bookings', [AdminBookingController::class, 'index'])->name('admin.bookings.index');
     Route::patch('/admin/bookings/{id}/status', [AdminBookingController::class, 'updateStatus'])->name('admin.bookings.status');
+
+    // Proses Keluar Sistem / Logout
+    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 });
-
-Route::get('/login', [AuthController::class, 'index'])->name('login');
-
-// Rute untuk Manajemen Ruangan Admin
-Route::get('/admin/rooms', [AdminRoomController::class, 'index'])->name('admin.rooms.index');
-
-// Menampilkan halaman (sudah ada)
-Route::get('/admin/rooms', [AdminRoomController::class, 'index'])->name('admin.rooms.index');
-
-// Rute BARU untuk memproses tambah ruangan ke database (POST)
-Route::post('/admin/rooms', [AdminRoomController::class, 'store'])->name('admin.rooms.store');
-    
-    // RUTE BARU UNTUK AKSI REAL
-    Route::put('/admin/rooms/{id}', [AdminRoomController::class, 'update'])->name('admin.rooms.update'); // Untuk Edit
-    Route::delete('/admin/rooms/{id}', [AdminRoomController::class, 'destroy'])->name('admin.rooms.destroy'); // Untuk Hapus
-    Route::patch('/admin/rooms/{id}/toggle-status', [AdminRoomController::class, 'toggleStatus'])->name('admin.rooms.toggle_status'); // Untuk Ubah Status On/Off

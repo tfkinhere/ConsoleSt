@@ -86,7 +86,6 @@
 
         <td>
             <div class="action-buttons flex gap-2">
-            <button type="button" class="btn-action btn-edit" onclick='openEditModal(@json($room))' title="Edit Ruangan">📝</button>                
                 <form action="{{ route('admin.rooms.destroy', $room->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus ruangan ini secara permanen?');">
                     @csrf
                     @method('DELETE')

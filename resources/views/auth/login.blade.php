@@ -21,29 +21,34 @@
         </div>
 
         <form action="{{ route('login.process') }}" method="POST" class="space-y-6">
-            
             @csrf
 
             @if ($errors->any())
                 <div class="bg-red-500/10 border border-red-500/50 text-red-500 p-3 rounded-lg text-sm text-center">
-                    Gagal masuk! Cek kembali email dan password Anda.
+                    Gagal masuk! Cek kembali username dan password Anda.
                 </div>
             @endif
 
             <div>
-                <label for="email" class="block text-sm font-medium text-gray-400 mb-2">Email Admin</label>
-                <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
-                       class="w-full bg-[#050a12] border border-slate-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-[#00df89] focus:ring-1 focus:ring-[#00df89]">
+                <label class="block text-gray-400 text-sm mb-2">Username</label>
+                <input type="text" name="username" value="{{ old('username') }}" required autofocus
+                    class="w-full bg-[#050a12] border border-slate-700 text-white rounded-lg p-3 focus:outline-none focus:border-[#00df89] focus:ring-1 focus:ring-[#00df89]">
                 
-                @error('email')
+                @error('username')
                     <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
                 <label for="password" class="block text-sm font-medium text-gray-400 mb-2">Password</label>
-                <input type="password" id="password" name="password" required
-                       class="w-full bg-[#050a12] border border-slate-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-[#00df89] focus:ring-1 focus:ring-[#00df89]">
+                <div class="relative">
+                    <input type="password" id="password" name="password" required
+                           class="w-full bg-[#050a12] border border-slate-700 text-white rounded-lg px-4 py-3 pr-12 focus:outline-none focus:border-[#00df89] focus:ring-1 focus:ring-[#00df89]">
+                    
+                    <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#00df89] focus:outline-none transition-colors">
+                        <span id="eye-icon" class="text-lg">👁️</span>
+                    </button>
+                </div>
                 
                 @error('password')
                     <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
@@ -56,6 +61,21 @@
         </form>
 
     </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text'; // Tampilkan password
+                eyeIcon.innerText = '🔒';     // Ubah ikon jadi gembok tutup
+            } else {
+                passwordInput.type = 'password'; // Sembunyikan password
+                eyeIcon.innerText = '👁️';     // Balikkan jadi ikon mata
+            }
+        }
+    </script>
 
 </body>
 </html>
