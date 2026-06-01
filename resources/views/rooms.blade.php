@@ -67,60 +67,52 @@
 <section class="grid grid-cols-1 md:grid-cols-3 gap-6" id="roomsGrid">
     
     @foreach($rooms as $room)
-    @if($room->status == 'full')
-    <span class="text-xs font-bold uppercase tracking-wider text-red-500 bg-red-500/10 px-2.5 py-1 rounded-md border border-red-500/20 shadow-[0_0_15px_rgba(239,68,68,0.1)]">
-        ● Full
-    </span>
-@else
-    <span class="text-xs font-bold uppercase tracking-wider text-[#00df89] bg-[#00df89]/10 px-2.5 py-1 rounded-md border border-[#00df89]/20 shadow-[0_0_15px_rgba(0,223,137,0.1)]">
-        ● Available Now
-    </span>
-@endif
-
-
-@if($room->status == 'full')
-    <button disabled class="w-full bg-slate-900 border border-slate-800 text-gray-600 font-bold py-3 rounded-xl text-xs uppercase tracking-wider cursor-not-allowed">
-        Room Unavailable (Full)
-    </button>
-@else
-    <a href="{{ route('room.details', $room->id) }}" class="block w-full text-center bg-[#0b1322] border border-slate-800 hover:border-[#00df89] text-white hover:text-[#00df89] font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all">
-        Book Room Now
-    </a>
-@endif
-    <div class="room-card bg-[#0b1322]/50 border border-slate-800/70 rounded-2xl overflow-hidden relative" 
+    <div class="room-card bg-[#0b1322]/50 border border-slate-800/70 rounded-2xl overflow-hidden relative transition-all hover:border-[#00df89] hover:shadow-[0_0_15px_rgba(0,223,137,0.15)]" 
          data-type="{{ $room->type }}" 
          data-price="{{ $room->price }}">
          
         @if(!$room->is_available)
         <div class="absolute inset-0 bg-[#050a12]/70 backdrop-blur-[2px] z-20 flex flex-col items-center justify-center">
-            <span class="bg-slate-800/80 border border-slate-700 text-gray-300 font-bold text-sm px-6 py-2 rounded-xl">Not Available</span>
+            <span class="bg-slate-800/90 border border-red-500/50 text-red-400 font-bold text-sm px-6 py-2 rounded-xl shadow-[0_0_15px_rgba(239,68,68,0.2)]">
+                Ruangan Penuh
+            </span>
         </div>
         @endif
 
         <div class="relative h-48 w-full bg-slate-900">
             <img src="{{ asset($room->image_url) }}" class="w-full h-full object-cover">
-            <span class="absolute top-3 right-3 bg-[#00df89] text-[#050a12] text-[11px] font-bold px-2.5 py-0.5 rounded-md capitalize">{{ $room->type }}</span>
+            <span class="absolute top-3 right-3 bg-[#00df89] text-[#050a12] text-[11px] font-bold px-2.5 py-0.5 rounded-md capitalize">
+                {{ $room->type }}
+            </span>
         </div>
         
-        <div class="p-5 {{ !$room->is_available ? 'opacity-40' : '' }}">
+        <div class="p-5 {{ !$room->is_available ? 'opacity-50' : '' }}">
             <h3 class="room-title text-lg font-bold text-white mb-1">{{ $room->name }}</h3>
             <p class="text-gray-400 text-xs line-clamp-2 mb-4">{{ $room->description }}</p>
             
             <div class="flex justify-between items-center text-sm mb-6">
-    <span class="text-gray-400 flex items-center gap-1">👥 Up to {{ $room->capacity }}</span>
-    <div>
-        <span class="text-[#00df89] font-bold">Rp{{ number_format($room->price, 0, ',', '.') }}</span>
-        <span class="text-gray-500 text-xs">/jam</span>
-    </div>
-</div>
+                <span class="text-gray-400 flex items-center gap-1">👥 Up to {{ $room->capacity }}</span>
+                <div>
+                    <span class="text-[#00df89] font-bold">Rp{{ number_format($room->price, 0, ',', '.') }}</span>
+                    <span class="text-gray-500 text-xs">/jam</span>
+                </div>
+            </div>
 
-            <a href="{{ route('room.details', $room->id) }}" class="w-full bg-[#00df89] text-[#050a12] font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1">
-                View Details <span>→</span>
-            </a>
+            @if(!$room->is_available)
+                <button disabled class="w-full bg-slate-800/50 border border-slate-700 text-gray-500 font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center cursor-not-allowed">
+                    Unavailable (Full)
+                </button>
+            @else
+                <a href="{{ route('room.details', $room->id) }}" class="w-full bg-[#00df89] hover:bg-[#00c67a] text-[#050a12] font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1 transition-colors">
+                    View Details <span>→</span>
+                </a>
+            @endif
         </div>
+        
     </div>
     @endforeach
 
+</section>
     </main>
 
 </body>

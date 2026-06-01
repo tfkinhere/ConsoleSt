@@ -1,0 +1,457 @@
+:root {
+    --bg-main: #050a12;
+    --bg-sidebar: rgba(5, 10, 18, 0.8);
+    --bg-card: rgba(11, 19, 34, 0.6);
+    --accent: #00df89;
+    --accent-hover: rgba(0, 223, 137, 0.1);
+    --border-color: rgba(30, 41, 59, 0.8);
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --danger: #ef4444;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: -10%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(0, 223, 137, 0.04) 0%, rgba(5, 10, 18, 0) 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- SIDEBAR --- (Sama Persis dengan Dashboard) */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+    z-index: 10;
+}
+
+.sidebar-header {
+    padding: 30px 20px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.sidebar-header span {
+    color: var(--accent);
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-secondary);
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+
+.nav-item:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.nav-item.active {
+    background-color: var(--accent-hover);
+    color: var(--accent);
+    border: 1px solid rgba(0, 223, 137, 0.2);
+    box-shadow: 0 0 15px rgba(0, 223, 137, 0.05);
+}
+
+.sidebar-footer {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-main);
+    font-weight: bold;
+}
+
+.role-text {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* --- MAIN CONTENT --- */
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+h1.page-title {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* --- BUTTON TAMBAH --- */
+.btn-add {
+    background-color: var(--accent);
+    color: var(--bg-main);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 0 20px rgba(0, 223, 137, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-add:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(0, 223, 137, 0.5);
+}
+
+/* --- FILTER SECTION --- */
+.filter-section {
+    margin-bottom: 20px;
+}
+
+.filter-section input {
+    width: 320px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.filter-section input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0, 223, 137, 0.2);
+}
+
+/* --- DATA TABLE --- */
+.table-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.data-table th {
+    background-color: rgba(255, 255, 255, 0.02);
+    padding: 16px 20px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.data-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+.font-bold {
+    font-weight: 600;
+}
+
+.text-accent {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Thumbnail Foto */
+.room-thumbnail {
+    width: 60px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: #0d1527;
+}
+
+/* --- BADGE STATUS --- */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-available {
+    background-color: rgba(0, 223, 137, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0, 223, 137, 0.2);
+}
+
+.badge-full {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* --- ACTION BUTTONS --- */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-action:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.btn-delete:hover {
+    border-color: var(--danger);
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+.empty-row {
+    color: var(--text-secondary);
+    padding: 40px !important;
+}
+
+/* --- POP-UP MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(5, 10, 18, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none; /* Disembunyikan secara default */
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    width: 500px;
+    max-width: 90%;
+    border-radius: 16px;
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 30px rgba(0, 223, 137, 0.15);
+    padding: 30px;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 { font-size: 20px; }
+.close-modal {
+    background: none; border: none;
+    color: var(--text-secondary);
+    font-size: 28px; cursor: pointer;
+}
+.close-modal:hover { color: var(--danger); }
+
+/* Form Styles dalam Modal */
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+.form-row .form-group { flex: 1; }
+.form-group { margin-bottom: 15px; }
+.form-group label {
+    display: block;
+    margin-bottom: 8px; font-size: 13px; color: var(--text-secondary);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 8px;
+    color: var(--text-primary);
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0, 223, 137, 0.2);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-cancel, .btn-submit {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600; cursor: pointer; border: none;
+}
+.btn-cancel {
+    background: transparent; color: var(--text-secondary);
+}
+.btn-cancel:hover { color: var(--text-primary); }
+
+.btn-submit {
+    background: var(--accent); color: var(--bg-main);
+}
+.btn-submit:hover {
+    box-shadow: 0 0 15px rgba(0, 223, 137, 0.4);
+}
+
+/* Alert Notifikasi Sukses */
+.alert-success {
+    background: rgba(0, 223, 137, 0.15);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* --- TOGGLE SWITCH UI --- */
+.toggle-switch {
+    width: 46px;
+    height: 24px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.3s ease;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+}
+
+/* Warna saat Available (ON) */
+.toggle-switch.on {
+    background-color: var(--accent); /* Hijau Neon */
+}
+
+/* Warna saat Full (OFF) */
+.toggle-switch.off {
+    background-color: rgba(239, 68, 68, 0.6); /* Merah Gelap */
+}
+
+.toggle-circle {
+    width: 20px;
+    height: 20px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.toggle-switch.on .toggle-circle {
+    transform: translateX(22px);
+}
+
+.toggle-switch.off .toggle-circle {
+    transform: translateX(2px);
+}

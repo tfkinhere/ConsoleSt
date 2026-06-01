@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Room;
+use App\Models\Reservation;
 
 class RoomController extends Controller
 {
@@ -32,12 +33,23 @@ class RoomController extends Controller
     {
         $room = Room::findOrFail($room_id);
         
-        // Mengubah status kamar menjadi full di database setelah klik bayar
-        $room->status = 'full'; 
-        $room->save();
+        // 1. Simpan data pesanan ke database (tabel reservations)
+        Reservation::create([
+            'room_id' => $room->id,
+            'customer_name' => $request->customer_name ?? 'Pelanggan Umum',
+            'start_time' => $request->start_time ?? now(),
+            'duration' => $request->duration ?? 1,
+            // Hitung total harga otomatis (Harga Ruangan x Durasi)
+            'total_price' => $room->price * ($request->duration ?? 1), 
+            'status' => 'pending'
+        ]);
 
-        // Alihkan halaman ke halaman sukses dengan membawa ID kamar
-        return redirect()->route('booking.success', $room->id);
+        // 2. Ubah status ruangan menjadi FULL (opsional, tergantung alur bisnismu)
+        $room->update(['is_available' => false]);
+
+        // 3. Arahkan ke halaman sukses
+        return redirect()->route('booking.success', $room->id)
+                         ->with('success', 'Pesanan berhasil dibuat!');
     }
 
     /**

@@ -1,0 +1,200 @@
+:root {
+    --bg-main: #050a12;
+    --bg-sidebar: rgba(5, 10, 18, 0.8);
+    --bg-card: rgba(11, 19, 34, 0.6);
+    --accent: #00df89;
+    --accent-hover: rgba(0, 223, 137, 0.1);
+    --border-color: rgba(30, 41, 59, 0.8); /* Mirip slate-800 */
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af; /* Mirip gray-400 */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Efek Glow dari halaman pelanggan */
+body::after {
+    content: "";
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    bottom: -20%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(0, 223, 137, 0.05) 0%, rgba(5, 10, 18, 0) 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+    z-index: 10;
+}
+
+.sidebar-header {
+    padding: 30px 20px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-header span {
+    color: var(--accent);
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-secondary);
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+
+.nav-item:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.nav-item.active {
+    background-color: var(--accent-hover);
+    color: var(--accent);
+    border: 1px solid rgba(0, 223, 137, 0.2);
+    box-shadow: 0 0 15px rgba(0, 223, 137, 0.05);
+}
+
+.sidebar-footer {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-main);
+    font-weight: bold;
+}
+
+.role-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* --- MAIN CONTENT --- */
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+h1.page-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* --- STAT CARDS --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(0, 223, 137, 0.1);
+    transform: translateY(-2px);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-card .value {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* --- CHART SECTION --- */
+.chart-section {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    max-width: 800px;
+    backdrop-filter: blur(10px);
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
